@@ -1,0 +1,81 @@
+.tgqp-badge {
+  background-color: #3390ec;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 8pt;
+  font-weight: bold;
+  min-width: 8px;
+  padding: 0 3px;
+  margin: 2px 0 0 0;
+  text-align: center;
+}
+
+/* Message pop-ups */
+.tgqp-popups { spacing: 6px; }
+.tgqp-popup {
+  background-color: rgba(36, 36, 38, 0.97);
+  color: #f2f2f2;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  spacing: 6px;
+}
+.tgqp-popup:hover { background-color: rgba(44, 44, 46, 0.98); }
+.tgqp-popup-row { spacing: 10px; }
+.tgqp-popup-texts { spacing: 1px; }
+.tgqp-popup-header { spacing: 6px; }
+.tgqp-popup-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background-size: cover;
+}
+.tgqp-popup-initials { color: #ffffff; font-weight: bold; font-size: 10pt; }
+.tgqp-popup-title { font-weight: bold; font-size: 10pt; }
+.tgqp-popup-count {
+  background-color: #3390ec;
+  color: #ffffff;
+  border-radius: 99px;
+  font-size: 8pt;
+  font-weight: bold;
+  padding: 0 5px;
+}
+.tgqp-popup-time { color: #8e8e93; font-size: 8.5pt; }
+.tgqp-popup-close { color: #8e8e93; border-radius: 99px; padding: 2px; }
+.tgqp-popup-close:hover { background-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
+.tgqp-popup-lines { spacing: 1px; }
+.tgqp-popup-body { color: #e5e5ea; font-size: 9.5pt; }
+.tgqp-popup-older { color: #a1a1a6; }
+.tgqp-popup-more { color: #8e8e93; font-size: 8.5pt; }
+.tgqp-popup-reply-link {
+  color: #64b5ff;
+  font-size: 9pt;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+.tgqp-popup-reply-link:hover { background-color: rgba(100, 181, 255, 0.12); }
+.tgqp-popup-reply { spacing: 6px; }
+.tgqp-popup-entry {
+  border-radius: 14px;
+  padding: 4px 10px;
+  min-height: 0;
+  font-size: 9.5pt;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: none;
+  color: #f2f2f2;
+  selection-background-color: #3390ec;
+  caret-color: #ffffff;
+}
+.tgqp-popup-entry:focus { background-color: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px #3390ec; }
+.tgqp-popup-send {
+  background-color: #3390ec;
+  color: #ffffff;
+  border-radius: 99px;
+  width: 26px;
+  height: 26px;
+}
+.tgqp-popup-send:hover { background-color: #2b7fd6; }
+.tgqp-popup-status { color: #8e8e93; font-size: 8.5pt; }
+.tgqp-popup-error { color: #ff7b72; }

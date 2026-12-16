@@ -1,0 +1,4 @@
+extension/schemas/gschemas.compiled
+extension/locale/
+dist/
+__pycache__/

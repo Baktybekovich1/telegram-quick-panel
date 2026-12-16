@@ -1,0 +1,16 @@
+{
+  "uuid": "telegram-quick-panel@baktybekovich1.github.io",
+  "name": "Quick Panel for Telegram",
+  "description": "Telegram in a drop-down panel under the top bar: open it from the icon or with Super+T, get message pop-ups with the sender's picture and reply right from them.\n\nUnofficial, not affiliated with Telegram. It shows the official Telegram Web (web.telegram.org) in a small helper process that this extension starts and stops; your sign-in stays on your computer.\n\nRequires the gir1.2-webkit-6.0 package (WebKitGTK for GTK 4).\n\nIt stays enabled on the lock screen only to keep Telegram connected so messages are not missed; nothing is shown there.",
+  "shell-version": [
+    "50"
+  ],
+  "url": "https://github.com/Baktybekovich1/telegram-quick-panel",
+  "settings-schema": "org.gnome.shell.extensions.telegram-quick-panel",
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "version-name": "1.0.0",
+  "gettext-domain": "telegram-quick-panel"
+}

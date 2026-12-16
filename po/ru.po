@@ -1,0 +1,225 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: telegram-quick-panel\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Quick Panel for Telegram"
+msgstr "Быстрая панель Telegram"
+
+msgid "Panel"
+msgstr "Панель"
+
+msgid "Size and position"
+msgstr "Размер и положение"
+
+msgid "Width"
+msgstr "Ширина"
+
+msgid "Height"
+msgstr "Высота"
+
+msgid "Never taller than the screen"
+msgstr "Не больше высоты экрана"
+
+msgid "Position"
+msgstr "Положение"
+
+msgid "Under the icon"
+msgstr "Под иконкой"
+
+msgid "Left edge"
+msgstr "У левого края"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Right edge"
+msgstr "У правого края"
+
+msgid "Gap to the top bar and edges"
+msgstr "Отступ от панели и краёв"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Follow system"
+msgstr "Как в системе"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Telegram follows it when its own theme is set to \"System\""
+msgstr "Telegram следует ей, если в нём выбрана тема «Системная»"
+
+msgid "Corner radius"
+msgstr "Скругление углов"
+
+msgid "Animations"
+msgstr "Анимация"
+
+msgid "Animation duration, ms"
+msgstr "Длительность анимации, мс"
+
+msgid "Behaviour"
+msgstr "Поведение"
+
+msgid "Close when clicking outside"
+msgstr "Закрывать при клике мимо"
+
+msgid "Close with Escape"
+msgstr "Закрывать клавишей Escape"
+
+msgid "Only when Telegram itself does not use the key"
+msgstr "Если Telegram сам не использует эту клавишу"
+
+msgid "New message counter on the icon"
+msgstr "Счётчик новых сообщений на иконке"
+
+msgid "Start Telegram at login"
+msgstr "Запускать Telegram при входе в систему"
+
+msgid "Off: uses no memory until the first click, but notifications arrive only after that"
+msgstr "Если выключено, память не занимается до первого нажатия, но и уведомления начнут приходить только после него"
+
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+msgid "Open or close the panel"
+msgstr "Открыть или закрыть панель"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "Reload Telegram Web"
+msgstr "Перезагрузить Telegram Web"
+
+msgid "Reload"
+msgstr "Перезагрузить"
+
+msgid "Restart Telegram"
+msgstr "Перезапустить Telegram"
+
+msgid "Restart"
+msgstr "Перезапустить"
+
+msgid "Your sign-in is kept"
+msgstr "Вход в аккаунт сохранится"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Desktop notifications"
+msgstr "Уведомления на рабочем столе"
+
+msgid "Shown for what Telegram Web itself notifies about. Telegram's own settings (Settings → Notifications and Sounds) also apply, including message previews."
+msgstr "Показываются для всего, о чём уведомляет сам Telegram Web. Действуют и настройки самого Telegram (Настройки → Уведомления и звуки), включая предпросмотр сообщений."
+
+msgid "Show notifications"
+msgstr "Показывать уведомления"
+
+msgid "Show message text"
+msgstr "Показывать текст сообщения"
+
+msgid "Show sender picture"
+msgstr "Показывать аватар отправителя"
+
+msgid "Reply from the notification"
+msgstr "Ответ из уведомления"
+
+msgid "Pop-up: a reply field. Standard: a button that opens the chat"
+msgstr "В своём окне — поле ответа, в стандартном — кнопка, открывающая чат"
+
+msgid "Also while the panel is open"
+msgstr "Даже когда панель открыта"
+
+msgid "Disabled"
+msgstr "Отключено"
+
+msgid "Change"
+msgstr "Изменить"
+
+msgid "Press the new shortcut"
+msgstr "Нажмите новое сочетание клавиш"
+
+msgid "Escape to cancel, Backspace to disable"
+msgstr "Escape — отмена, Backspace — отключить"
+
+msgid "Shortcut"
+msgstr "Сочетание клавиш"
+
+msgid "Already used by \"%s\". Try another one."
+msgstr "Уже занято: «%s». Выберите другое."
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Reply"
+msgstr "Ответить"
+
+msgid "New message"
+msgstr "Новое сообщение"
+
+msgid "Download complete"
+msgstr "Загрузка завершена"
+
+msgid "Style"
+msgstr "Вид"
+
+msgid "Own pop-up with reply field"
+msgstr "Своё окно с полем ответа"
+
+msgid "Standard GNOME notifications"
+msgstr "Стандартные уведомления GNOME"
+
+msgid "Pop-up stays for, seconds"
+msgstr "Время показа, секунд"
+
+msgid "Hovering or typing keeps it open"
+msgstr "Не исчезает, пока на нём курсор или вы печатаете"
+
+
+msgid "Sending…"
+msgstr "Отправка…"
+
+msgid "Sent"
+msgstr "Отправлено"
+
+msgid "Could not send. Click the message to open the chat."
+msgstr "Не удалось отправить. Нажмите на сообщение, чтобы открыть чат."
+
+msgid "Message…"
+msgstr "Сообщение…"
+
+msgid "+%d earlier"
+msgstr "ещё %d ранее"
+
+msgid "Pop-up width"
+msgstr "Ширина окна уведомления"
+
+msgid "Pop-up position"
+msgstr "Положение окна уведомления"
+
+msgid "Chats shown at once"
+msgstr "Сколько чатов показывать сразу"
+
+msgid "Messages from one chat are grouped in one pop-up"
+msgstr "Сообщения из одного чата собираются в одно окно"
+
+msgid "Opacity, %"
+msgstr "Непрозрачность, %"
+
+msgid "The whole panel, including Telegram itself"
+msgstr "Вся панель, включая сам Telegram"
+
+msgid "Pop-up background opacity, %"
+msgstr "Непрозрачность фона уведомлений, %"

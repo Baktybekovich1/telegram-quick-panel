@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="telegram-quick-panel">
+  <schema id="org.gnome.shell.extensions.telegram-quick-panel"
+          path="/org/gnome/shell/extensions/telegram-quick-panel/">
+
+    <!-- Panel -->
+    <key name="panel-width" type="i">
+      <range min="360" max="900"/>
+      <default>440</default>
+      <summary>Panel width in logical pixels</summary>
+    </key>
+    <key name="panel-height" type="i">
+      <range min="400" max="1400"/>
+      <default>700</default>
+      <summary>Panel height in logical pixels (capped by the screen)</summary>
+    </key>
+    <key name="panel-position" type="s">
+      <choices>
+        <choice value="under-icon"/>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>'under-icon'</default>
+      <summary>Where the panel opens</summary>
+    </key>
+    <key name="panel-margin" type="i">
+      <range min="0" max="48"/>
+      <default>6</default>
+      <summary>Gap between the panel and the top bar / screen edges</summary>
+    </key>
+    <key name="corner-radius" type="i">
+      <range min="0" max="28"/>
+      <default>16</default>
+      <summary>Corner radius of the panel</summary>
+    </key>
+    <key name="theme" type="s">
+      <choices>
+        <choice value="system"/>
+        <choice value="dark"/>
+        <choice value="light"/>
+      </choices>
+      <default>'system'</default>
+      <summary>Color scheme of the panel and of Telegram's "System" theme</summary>
+    </key>
+    <key name="panel-opacity" type="i">
+      <range min="50" max="100"/>
+      <default>100</default>
+      <summary>Panel opacity in percent</summary>
+    </key>
+    <key name="animations" type="b">
+      <default>true</default>
+      <summary>Animate opening and closing</summary>
+    </key>
+    <key name="animation-duration" type="i">
+      <range min="60" max="600"/>
+      <default>160</default>
+      <summary>Animation duration in milliseconds</summary>
+    </key>
+
+    <!-- Behaviour -->
+    <key name="close-on-focus-loss" type="b">
+      <default>true</default>
+      <summary>Close the panel when clicking outside of it</summary>
+    </key>
+    <key name="close-on-escape" type="b">
+      <default>true</default>
+      <summary>Close the panel with Escape</summary>
+    </key>
+    <key name="preload-at-login" type="b">
+      <default>true</default>
+      <summary>Start Telegram in the background at login</summary>
+      <description>When off, Telegram starts on the first click and uses no memory until then, but notifications only arrive after it has been opened once.</description>
+    </key>
+    <key name="show-badge" type="b">
+      <default>true</default>
+      <summary>Show the number of new messages on the top bar icon</summary>
+    </key>
+
+    <!-- Shortcuts -->
+    <key name="toggle-shortcut" type="as">
+      <default><![CDATA[['<Super>t']]]></default>
+      <summary>Shortcut that opens or closes the panel</summary>
+    </key>
+
+    <!-- Notifications -->
+    <key name="notification-style" type="s">
+      <choices>
+        <choice value="popup"/>
+        <choice value="system"/>
+      </choices>
+      <default>'popup'</default>
+      <summary>Own pop-up under the icon (with reply field) or standard GNOME notifications</summary>
+    </key>
+    <key name="notification-timeout" type="i">
+      <range min="3" max="60"/>
+      <default>8</default>
+      <summary>Seconds a pop-up stays on screen</summary>
+    </key>
+    <key name="popup-width" type="i">
+      <range min="280" max="560"/>
+      <default>360</default>
+      <summary>Width of message pop-ups</summary>
+    </key>
+    <key name="popup-position" type="s">
+      <choices>
+        <choice value="under-icon"/>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>'under-icon'</default>
+      <summary>Where message pop-ups appear</summary>
+    </key>
+    <key name="popup-opacity" type="i">
+      <range min="40" max="100"/>
+      <default>97</default>
+      <summary>Background opacity of message pop-ups in percent</summary>
+    </key>
+    <key name="popup-max" type="i">
+      <range min="1" max="5"/>
+      <default>3</default>
+      <summary>How many chats can have a pop-up at once</summary>
+    </key>
+    <key name="notifications-enabled" type="b">
+      <default>true</default>
+      <summary>Show desktop notifications for new messages</summary>
+    </key>
+    <key name="notification-preview" type="b">
+      <default>true</default>
+      <summary>Show the message text in notifications</summary>
+    </key>
+    <key name="notification-avatar" type="b">
+      <default>true</default>
+      <summary>Show the sender's picture in notifications</summary>
+    </key>
+    <key name="notification-reply-button" type="b">
+      <default>true</default>
+      <summary>Add a Reply button that opens the chat</summary>
+    </key>
+    <key name="notifications-when-open" type="b">
+      <default>false</default>
+      <summary>Also notify while the panel is open</summary>
+    </key>
+  </schema>
+</schemalist>
