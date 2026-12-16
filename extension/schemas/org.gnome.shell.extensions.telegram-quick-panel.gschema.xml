@@ -34,6 +34,17 @@
       <default>16</default>
       <summary>Corner radius of the panel</summary>
     </key>
+    <key name="icon-style" type="s">
+      <choices>
+        <choice value="plane"/>
+        <choice value="bubble-dots"/>
+        <choice value="bubbles"/>
+        <choice value="plane-circle"/>
+        <choice value="bubble-down"/>
+      </choices>
+      <default>'plane'</default>
+      <summary>Top bar icon</summary>
+    </key>
     <key name="theme" type="s">
       <choices>
         <choice value="system"/>

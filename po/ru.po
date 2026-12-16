@@ -223,3 +223,21 @@ msgstr "Вся панель, включая сам Telegram"
 
 msgid "Pop-up background opacity, %"
 msgstr "Непрозрачность фона уведомлений, %"
+
+msgid "Top bar icon"
+msgstr "Иконка в верхней панели"
+
+msgid "Paper plane"
+msgstr "Самолётик"
+
+msgid "Chat bubble"
+msgstr "Облачко с точками"
+
+msgid "Two chat bubbles"
+msgstr "Два облачка"
+
+msgid "Paper plane in a circle"
+msgstr "Самолётик в круге"
+
+msgid "Bubble with arrow"
+msgstr "Облачко со стрелкой"

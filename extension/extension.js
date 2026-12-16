@@ -22,9 +22,7 @@ const REOPEN_GUARD_MS = 300;
 export default class QuickPanelExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
-        const iconPath = GLib.build_filenamev([this.path, 'icons', 'tgqp-symbolic.svg']);
-
-        this._indicator = new Indicator(iconPath, _('Quick Panel for Telegram'));
+        this._indicator = new Indicator(this._iconPath(), _('Quick Panel for Telegram'));
         this._toggleId = this._indicator.connect('toggle', () => this._toggle());
         Main.panel.addToStatusArea(this.uuid, this._indicator, 0, 'right');
 
@@ -61,6 +59,8 @@ export default class QuickPanelExtension extends Extension {
 
         this._settingsIds = [
             this._settings.connect('changed::show-badge', () => this._syncBadge()),
+            this._settings.connect('changed::icon-style',
+                () => this._indicator.setIcon(this._iconPath())),
             this._settings.connect('changed::preload-at-login', () => {
                 if (this._settings.get_boolean('preload-at-login'))
                     this._companion.ensureRunning();
@@ -118,6 +118,11 @@ export default class QuickPanelExtension extends Extension {
         this._indicator.destroy();
         this._indicator = null;
         this._settings = null;
+    }
+
+    _iconPath() {
+        const style = this._settings.get_string('icon-style');
+        return GLib.build_filenamev([this.path, 'icons', `tgqp-${style}-symbolic.svg`]);
     }
 
     _syncBadge() {

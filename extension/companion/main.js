@@ -24,7 +24,7 @@ const DEBUG = GLib.getenv('TGQP_DEBUG') === '1';
 
 const HERE = GLib.path_get_dirname(GLib.filename_from_uri(import.meta.url)[0]);
 const EXT_DIR = GLib.path_get_dirname(HERE);
-const ICON_PATH = GLib.build_filenamev([EXT_DIR, 'icons', 'tgqp-symbolic.svg']);
+const ICON_PATH = GLib.build_filenamev([EXT_DIR, 'icons', 'tgqp-plane-symbolic.svg']);
 
 Gettext.bindtextdomain(GETTEXT_DOMAIN, GLib.build_filenamev([EXT_DIR, 'locale']));
 const _ = s => Gettext.dgettext(GETTEXT_DOMAIN, s);

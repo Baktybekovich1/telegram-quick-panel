@@ -14,10 +14,9 @@ export const Indicator = GObject.registerClass({
         super._init(0.5, name, true);
 
         const box = new St.Widget({layout_manager: new Clutter.BinLayout()});
-        box.add_child(new St.Icon({
-            gicon: new Gio.FileIcon({file: Gio.File.new_for_path(iconPath)}),
-            style_class: 'system-status-icon',
-        }));
+        this._icon = new St.Icon({style_class: 'system-status-icon'});
+        this.setIcon(iconPath);
+        box.add_child(this._icon);
         this._badge = new St.Label({
             style_class: 'tgqp-badge',
             visible: false,
@@ -26,6 +25,10 @@ export const Indicator = GObject.registerClass({
         });
         box.add_child(this._badge);
         this.add_child(box);
+    }
+
+    setIcon(path) {
+        this._icon.gicon = new Gio.FileIcon({file: Gio.File.new_for_path(path)});
     }
 
     setUnread(count) {
