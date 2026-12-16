@@ -25,9 +25,11 @@ export default class QuickPanelExtension extends Extension {
         const iconPath = GLib.build_filenamev([this.path, 'icons', 'tgqp-symbolic.svg']);
 
         this._indicator = new Indicator(iconPath, _('Quick Panel for Telegram'));
-        this._indicator.connect('toggle', () => this._toggle());
+        this._toggleId = this._indicator.connect('toggle', () => this._toggle());
         Main.panel.addToStatusArea(this.uuid, this._indicator, 0, 'right');
 
+        // companion/main.js (with notifier.js and page-hook.js) is not imported
+        // here: it is a separate GJS process that CompanionManager starts.
         this._companion = new CompanionManager(
             GLib.build_filenamev([this.path, 'companion', 'main.js']), {
                 onWindowShown: w => this._onWindowShown(w),
@@ -97,6 +99,12 @@ export default class QuickPanelExtension extends Extension {
     }
 
     disable() {
+        // This extension uses the "unlock-dialog" session mode so that disable()
+        // is not called when the screen locks: Telegram keeps running in the
+        // companion process and no messages are missed while locked. Nothing is
+        // shown on the lock screen: _syncSessionMode() hides the button, closes
+        // the panel and clears pop-ups, and the shortcut only works in normal mode.
+        this._indicator.disconnect(this._toggleId);
         Main.wm.removeKeybinding('toggle-shortcut');
         global.display.disconnect(this._focusId);
         global.stage.disconnect(this._stageEventId);
