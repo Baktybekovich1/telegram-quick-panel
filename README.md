@@ -33,7 +33,7 @@ groups, channels, media, files and search.
 
 ## Install
 
-From [extensions.gnome.org](https://extensions.gnome.org/), or from source:
+From [extensions.gnome.org](https://extensions.gnome.org/extension/12372/quick-panel-for-telegram/) (once approved), or from source:
 
 ```bash
 git clone https://github.com/Baktybekovich1/telegram-quick-panel.git
