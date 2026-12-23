@@ -39,6 +39,10 @@ export default class QuickPanelExtension extends Extension {
                 onFailed: msg => Main.notifyError(_('Quick Panel for Telegram'), msg),
                 onMessage: m => this._popups?.add(m),
                 onMessageClosed: id => this._popups?.closed(id),
+                onOpenPreferences: () => {
+                    this._close(true);
+                    this.openPreferences();
+                },
                 onReplyResult: (id, ok) => this._popups?.replyResult(id, ok),
             },
             () => this._settings.get_boolean('preload-at-login'));
@@ -255,7 +259,8 @@ export default class QuickPanelExtension extends Extension {
     }
 
     _closeFromOutside() {
-        if (!this._settings.get_boolean('close-on-focus-loss'))
+        if (!this._settings.get_boolean('close-on-focus-loss') ||
+            this._settings.get_boolean('pinned'))
             return;
         this._focusClosedAt = GLib.get_monotonic_time() / 1000;
         this._close(true);

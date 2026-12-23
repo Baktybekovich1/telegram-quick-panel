@@ -241,3 +241,30 @@ msgstr "Самолётик в круге"
 
 msgid "Bubble with arrow"
 msgstr "Облачко со стрелкой"
+
+msgid "Keep open"
+msgstr "Не закрывать"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Connecting to Telegram…"
+msgstr "Подключаемся к Telegram…"
+
+msgid "Try again"
+msgstr "Повторить"
+
+msgid "No connection"
+msgstr "Нет связи"
+
+msgid "Telegram opens by itself once the internet is back."
+msgstr "Telegram откроется сам, когда появится интернет."
+
+msgid "Title bar"
+msgstr "Шапка панели"
+
+msgid "Pin, reload, settings and close buttons"
+msgstr "Кнопки «Не закрывать», «Перезагрузить», «Настройки» и «Закрыть»"

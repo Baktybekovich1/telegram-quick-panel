@@ -34,6 +34,14 @@
       <default>16</default>
       <summary>Corner radius of the panel</summary>
     </key>
+    <key name="show-header" type="b">
+      <default>true</default>
+      <summary>Show the title bar with pin, reload and settings buttons</summary>
+    </key>
+    <key name="pinned" type="b">
+      <default>false</default>
+      <summary>Keep the panel open when clicking outside (pin button)</summary>
+    </key>
     <key name="icon-style" type="s">
       <choices>
         <choice value="plane"/>

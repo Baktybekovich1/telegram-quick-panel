@@ -12,6 +12,8 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const LINES_SHOWN = 3;
+// Longer than the companion waits for a sender's picture (META_WAIT_MS).
+const CLOSE_GRACE_MS = 1000;
 const MAX_LINE_CHARS = 200;
 const SAFE_PATH_RE = /^\/[\w/.-]+$/;
 const AVATAR_COLORS = ['#e17076', '#7bc862', '#e5ca77', '#65aadd', '#a695e7', '#ee7aae', '#6ec9cb', '#faa774'];
@@ -97,8 +99,18 @@ export class MessagePopups {
         const chat = this._chatById.get(id);
         this._chatById.delete(id);
         const c = chat && this._cards.get(chat);
-        if (c && c.latestId === id && !c.busy)
-            this.remove(chat);
+        if (!c || c.latestId !== id)
+            return;
+        // For every further message Telegram Web first closes the previous
+        // notification and only then sends the next one. Wait for it, or the
+        // card would vanish and reappear with each message.
+        this._clearTimeout(c, 'closeId');
+        c.closeId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, CLOSE_GRACE_MS, () => {
+            c.closeId = 0;
+            if (c.latestId === id && !c.busy && this._grabbedChat !== chat)
+                this.remove(chat);
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     replyResult(id, ok) {
@@ -127,6 +139,7 @@ export class MessagePopups {
             return;
         this._cards.delete(chat);
         this._clearTimeout(c);
+        this._clearTimeout(c, 'closeId');
         if (this._grabbedChat === chat)
             this._ungrab();
         c.card.ease({
@@ -149,8 +162,10 @@ export class MessagePopups {
         this._ungrab();
         for (const id of this._settingsIds)
             this._settings.disconnect(id);
-        for (const c of this._cards.values())
+        for (const c of this._cards.values()) {
             this._clearTimeout(c);
+            this._clearTimeout(c, 'closeId');
+        }
         this._cards.clear();
         this._box.destroy();
     }
@@ -164,7 +179,7 @@ export class MessagePopups {
             reactive: true,
             track_hover: true,
         });
-        const c = {chat, card, messages: [], timeoutId: 0, busy: false};
+        const c = {chat, card, messages: [], timeoutId: 0, closeId: 0, busy: false};
         this._applyOpacity(card);
 
         const row = new St.BoxLayout({style_class: 'tgqp-popup-row', reactive: true});
@@ -403,10 +418,10 @@ export class MessagePopups {
         }
     }
 
-    _clearTimeout(c) {
-        if (c.timeoutId) {
-            GLib.source_remove(c.timeoutId);
-            c.timeoutId = 0;
+    _clearTimeout(c, key = 'timeoutId') {
+        if (c[key]) {
+            GLib.source_remove(c[key]);
+            c[key] = 0;
         }
     }
 

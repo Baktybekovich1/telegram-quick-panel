@@ -49,6 +49,7 @@ export class CompanionManager {
                 this._cb.onMessage?.({id, chat, title, body, imagePath, canReply});
             }],
             ['MessageClosed', p => this._cb.onMessageClosed?.(p.deepUnpack()[0])],
+            ['OpenPreferences', () => this._cb.onOpenPreferences?.()],
             ['ReplyResult', p => {
                 const [id, ok, reason] = p.deepUnpack();
                 this._cb.onReplyResult?.(id, ok, reason);
@@ -177,15 +178,20 @@ export class CompanionManager {
             this._pendingShow = false;
             this.activate('show');
         }
+        this._fetchUnread();
+    }
+
+    // The companion can be too busy starting up to answer; later changes
+    // arrive as signals anyway, so a missed answer is not an error.
+    _fetchUnread() {
         Gio.DBus.session.call(APP_ID, APP_PATH, ACTIONS_IFACE, 'Describe',
             new GLib.Variant('(s)', ['unread']), new GLib.VariantType('((bgav))'),
             Gio.DBusCallFlags.NONE, -1, null, (conn, res) => {
                 try {
                     const [[, , state]] = conn.call_finish(res).deepUnpack();
-                    if (state.length)
+                    if (state.length && !this._destroyed)
                         this._cb.onUnread?.(state[0].unpack());
-                } catch (e) {
-                    console.warn(`[tgqp] Describe failed: ${e.message}`);
+                } catch {
                 }
             });
     }

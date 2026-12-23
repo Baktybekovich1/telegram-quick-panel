@@ -18,6 +18,8 @@ groups, channels, media, files and search.
 - **Own message pop-ups**: sender picture, name and the latest messages, grouped
   per chat; click to open the chat, or press **Reply** and answer right there.
 - **Unread counter** on the top bar icon.
+- **Slim title bar** in Telegram's own theme color: keep open, reload, settings.
+- Bots' mini apps and video stickers work.
 - **Settings for everything**: panel size, position, gap, corner radius,
   transparency, theme, animations, shortcut (with conflict check), closing
   behaviour; pop-up style, size, position, transparency, timeout and more.
@@ -57,16 +59,17 @@ Remove with `./scripts/uninstall.sh` (it asks before deleting your sign-in).
   its window stays out of Alt+Tab, the overview and the dock, and talks to it
   over D-Bus (`org.gtk.Actions` plus a few signals for pop-ups).
 - `extension/companion/page-hook.js` — a small script on web.telegram.org only.
-  It passes Telegram's own notifications (title, text, picture) to the
-  companion and tells it when Escape was not used by Telegram. It does not
-  change what Telegram does.
+  It lets the page start while the panel is hidden, works around WebKitGTK
+  problems with stickers and sounds, and passes notifications (title, text,
+  picture), the theme color and unused Escape presses to the companion.
 
 ## Privacy and security
 
 - Telegram runs in its own WebKit profile
   (`~/.local/share/telegram-quick-panel/`, readable only by you). Nothing is
   sent anywhere except to Telegram itself.
-- Navigation is limited to `*.telegram.org`; other links open in your browser.
+- The panel itself stays on `*.telegram.org`; other links open in your browser.
+  Mini apps of bots load from their own sites, inside Telegram's sandboxed frame.
 - Camera and microphone requests are denied. Files are only sent when you pick
   them; downloads go to your Downloads folder.
 - TLS checks are untouched; nothing runs as root.

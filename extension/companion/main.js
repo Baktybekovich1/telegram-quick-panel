@@ -35,6 +35,8 @@ const META_TTL_MS = 5000;
 // Telegram Web blinks the tab title ("2 notifications" <-> "Telegram Web") every
 // second while there are unseen messages; it is steady once they are seen.
 const UNREAD_RESET_MS = 2500;
+// Longest time the "connecting" screen may cover the page.
+const LOADING_MAX_S = 20;
 
 // D-Bus interface of the signals the extension listens to for its pop-ups.
 const SIGNAL_IFACE = APP_ID;
@@ -183,7 +185,7 @@ class Companion {
         this._applyStyle();
         this._watchNetwork();
 
-        this._webView.load_uri(TELEGRAM_URL);
+        this._reloadNow();
     }
 
     _applyStyle() {
@@ -192,11 +194,28 @@ class Companion {
             dark: Adw.ColorScheme.FORCE_DARK,
             light: Adw.ColorScheme.FORCE_LIGHT,
         }[theme] ?? Adw.ColorScheme.DEFAULT;
-        const dark = Adw.StyleManager.get_default().dark;
         const radius = this._settings.get_int('corner-radius');
+        // Telegram's own theme color once known, so frame and page look like one.
+        const background = this._pageColor ??
+            (Adw.StyleManager.get_default().dark ? '#212121' : '#ffffff');
+        const [r, g, b] = [1, 3, 5].map(i => parseInt(background.slice(i, i + 2), 16));
+        const isDark = r * 0.299 + g * 0.587 + b * 0.114 < 128;
+        const [text, border] = isDark
+            ? ['#ffffff', 'rgba(255, 255, 255, 0.12)'] : ['#000000', 'rgba(0, 0, 0, 0.14)'];
         this._css.load_from_string(`
             window.tgqp-window { background: transparent; }
-            .tgqp-frame { border-radius: ${radius}px; background-color: ${dark ? '#212121' : '#ffffff'}; }
+            .tgqp-frame {
+                border-radius: ${radius}px;
+                border: 1px solid ${border};
+                background-color: ${background};
+                color: ${text};
+            }
+            .tgqp-header { padding: 4px 6px 4px 12px; min-height: 28px; }
+            .tgqp-header .title { font-weight: 600; font-size: 0.95em; }
+            .tgqp-header button { min-width: 26px; min-height: 26px; padding: 0; }
+            .tgqp-header button { color: alpha(${text}, 0.7); }
+            .tgqp-header button:checked { color: ${text}; }
+            .tgqp-state { background-color: ${background}; color: ${text}; }
         `);
         if (!this._styleWatch) {
             this._styleWatch = Adw.StyleManager.get_default().connect('notify::dark',
@@ -213,7 +232,7 @@ class Companion {
         add('show', () => this._show());
         add('hide', () => this._hide());
         add('toggle', () => (this._window.visible ? this._hide() : this._show()));
-        add('reload', () => this._webView.reload());
+        add('reload', () => this._reloadNow());
         add('quit', () => this._app.quit());
 
         // Used by the extension's own pop-up notifications.
@@ -314,10 +333,14 @@ class Companion {
             if (error.matches(WebKit.NetworkError, WebKit.NetworkError.CANCELLED))
                 return false;
             this._loadFailed = true;
+            this._setState('offline');
             this._scheduleRetry();
-            return false;
+            return true; // our own screen instead of WebKit's error page
         });
-        this._webView.connect('web-process-terminated', () => this._scheduleRetry());
+        this._webView.connect('web-process-terminated', () => {
+            this._setState('loading');
+            this._scheduleRetry();
+        });
     }
 
     _buildWindow() {
@@ -330,10 +353,17 @@ class Companion {
         });
         this._window.add_css_class('tgqp-window');
 
+        // The page stays in place underneath; loading and connection problems
+        // are shown on top of it.
+        const overlay = new Gtk.Overlay({child: this._webView});
+        this._statePage = this._buildStatePage();
+        overlay.add_overlay(this._statePage);
+
         const frame = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL});
         frame.add_css_class('tgqp-frame');
         frame.set_overflow(Gtk.Overflow.HIDDEN);
-        frame.append(this._webView);
+        frame.append(this._buildHeader());
+        frame.append(overlay);
         this._window.set_child(frame);
 
         // Closing only hides: Telegram keeps running and keeps its state.
@@ -344,6 +374,75 @@ class Companion {
 
         // Escape is handled in page-hook.js, which knows whether Telegram
         // used the key (see _onPageMessage).
+    }
+
+    _buildHeader() {
+        const header = new Gtk.Box({spacing: 2});
+        header.add_css_class('tgqp-header');
+        this._settings.bind('show-header', header, 'visible', Gio.SettingsBindFlags.GET);
+
+        const title = new Gtk.Label({label: 'Telegram', xalign: 0, hexpand: true});
+        title.add_css_class('title');
+        header.append(title);
+
+        const add = (button, iconName, tooltip) => {
+            button.set({icon_name: iconName, tooltip_text: tooltip,
+                valign: Gtk.Align.CENTER, focus_on_click: false});
+            button.add_css_class('flat');
+            button.add_css_class('circular');
+            header.append(button);
+            return button;
+        };
+        const pin = add(new Gtk.ToggleButton(), 'view-pin-symbolic', _('Keep open'));
+        this._settings.bind('pinned', pin, 'active', Gio.SettingsBindFlags.DEFAULT);
+        add(new Gtk.Button(), 'view-refresh-symbolic', _('Reload'))
+            .connect('clicked', () => this._reloadNow());
+        add(new Gtk.Button(), 'emblem-system-symbolic', _('Settings'))
+            .connect('clicked', () => this._emit('OpenPreferences', null));
+        add(new Gtk.Button(), 'window-close-symbolic', _('Close'))
+            .connect('clicked', () => this._hide());
+        return header;
+    }
+
+    _buildStatePage() {
+        const page = new Gtk.Stack({transition_type: Gtk.StackTransitionType.CROSSFADE});
+        page.add_css_class('tgqp-state');
+        page.add_named(new Adw.StatusPage({
+            title: _('Connecting to Telegram…'),
+            child: new Adw.Spinner({width_request: 36, height_request: 36,
+                halign: Gtk.Align.CENTER}),
+        }), 'loading');
+
+        const retry = new Gtk.Button({label: _('Try again'), halign: Gtk.Align.CENTER});
+        retry.add_css_class('pill');
+        retry.add_css_class('suggested-action');
+        retry.connect('clicked', () => this._reloadNow());
+        page.add_named(new Adw.StatusPage({
+            icon_name: 'network-offline-symbolic',
+            title: _('No connection'),
+            description: _('Telegram opens by itself once the internet is back.'),
+            child: retry,
+        }), 'offline');
+        return page;
+    }
+
+    // state: 'loading', 'offline', or null when the page itself is ready
+    _setState(state) {
+        if (this._loadingId) {
+            GLib.source_remove(this._loadingId);
+            this._loadingId = 0;
+        }
+        if (state)
+            this._statePage.visible_child_name = state;
+        this._statePage.visible = !!state;
+        if (state !== 'loading')
+            return;
+        // Never hide a page we failed to recognise as ready.
+        this._loadingId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, LOADING_MAX_S, () => {
+            this._loadingId = 0;
+            this._setState(null);
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     // --- notifications ---------------------------------------------------
@@ -389,6 +488,17 @@ class Companion {
         }
         if (typeof meta !== 'object' || meta === null)
             return;
+        if (meta.kind === 'ready') {
+            this._setState(null);
+            return;
+        }
+        if (meta.kind === 'color') {
+            if (/^#[0-9a-f]{6}$/i.test(meta.color)) {
+                this._pageColor = meta.color;
+                this._applyStyle();
+            }
+            return;
+        }
         if (meta.kind === 'escape') {
             if (this._settings.get_boolean('close-on-escape') && this._window.visible)
                 this._hide();
@@ -552,17 +662,20 @@ class Companion {
         this._retryId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT_IDLE,
             this._retryDelay, () => {
                 this._retryId = 0;
-                this._reloadNow();
+                this._reloadNow(true);
                 return GLib.SOURCE_REMOVE;
             });
     }
 
-    _reloadNow() {
+    // automatic: a background retry, which leaves the "no connection" screen up
+    _reloadNow(automatic = false) {
         if (this._retryId) {
             GLib.source_remove(this._retryId);
             this._retryId = 0;
         }
         this._loadFailed = false;
+        if (!automatic || !this._statePage.visible)
+            this._setState('loading');
         this._webView.load_uri(TELEGRAM_URL);
     }
 
@@ -576,16 +689,24 @@ class Companion {
             return true;
         }
         case WebKit.PolicyDecisionType.NAVIGATION_ACTION: {
-            const action = decision.get_navigation_action();
-            const uri = action.get_request().get_uri();
-            if (isInternal(uri))
+            // This also covers frames inside the page: bots' mini apps live on
+            // their own sites, so web pages are fine here. The panel itself is
+            // kept on Telegram when the response arrives, see below.
+            const uri = decision.get_navigation_action().get_request().get_uri();
+            if (isInternal(uri) || parseUri(uri)?.get_scheme() === 'https')
                 return false;
-            if (action.is_user_gesture())
+            if (decision.get_navigation_action().is_user_gesture())
                 this._openExternal(uri);
             decision.ignore();
             return true;
         }
         case WebKit.PolicyDecisionType.RESPONSE:
+            if (decision.is_main_frame_main_resource() &&
+                !isInternal(decision.get_response().get_uri())) {
+                this._openExternal(decision.get_response().get_uri());
+                decision.ignore();
+                return true;
+            }
             if (!decision.is_mime_type_supported()) {
                 decision.download();
                 return true;

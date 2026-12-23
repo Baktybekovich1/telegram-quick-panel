@@ -90,6 +90,8 @@ export default class QuickPanelPreferences extends ExtensionPreferences {
         page.add(size);
 
         const look = new Adw.PreferencesGroup({title: _('Appearance')});
+        look.add(this._switch(settings, 'show-header', _('Title bar'),
+            _('Pin, reload, settings and close buttons')));
         look.add(this._combo(settings, 'icon-style', _('Top bar icon'), [
             ['plane', _('Paper plane')],
             ['bubble-dots', _('Chat bubble')],
