@@ -7,7 +7,7 @@ Unofficial; not affiliated with Telegram. It shows the official
 [Telegram Web](https://web.telegram.org/k/) — the real Telegram, with chats,
 groups, channels, media, files and search.
 
-![Message pop-ups](docs/popup-grouped.png)
+![The panel and message pop-ups](docs/screenshot-ego.png)
 
 ## Features
 
@@ -26,7 +26,21 @@ groups, channels, media, files and search.
   Respects GNOME's *Do Not Disturb*.
 - English and Russian interface.
 
-![Reply from a pop-up](docs/popup-reply.png)
+## Screenshots
+
+| Panel under the icon | Reply from a pop-up |
+|---|---|
+| ![Panel](docs/panel.png) | ![Reply](docs/popup-reply.png) |
+
+| Settings: panel | Settings: notifications |
+|---|---|
+| ![Panel settings](docs/settings-panel.png) | ![Notification settings](docs/settings-notifications.png) |
+
+Five icons for the top bar:
+
+![Top bar icons](docs/icons.png)
+
+Names and messages in the screenshots are made up.
 
 ## Requirements
 
